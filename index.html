@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>بطاقات المصطلحات التقنية | تعلم مصطلحات البرمجة والتقنية</title>
+  <meta name="description" content="منصة تفاعلية لتعلم وحفظ المصطلحات التقنية والبرمجية بالإنجليزية والعربية عبر البطاقات التعليمية، اختبارات التوصيل، والكتابة بنظام المراجعة المتباعدة الذكي.">
+  <meta name="keywords" content="المصطلحات التقنية, مصطلحات البرمجة, بطاقات تعليمية, تعلم البرمجة بالإنجليزية, المراجعة المتباعدة, اختبار المصطلحات التقنية">
+  <meta name="author" content="بطاقات المصطلحات التقنية">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#2563eb">
+
+  <link rel="canonical" href="https://yourdomain.com/">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:site_name" content="بطاقات المصطلحات التقنية">
+  <meta property="og:url" content="https://yourdomain.com/">
+  <meta property="og:title" content="بطاقات المصطلحات التقنية | تعلم مصطلحات البرمجة والتقنية">
+  <meta property="og:description" content="منصة تفاعلية لتعلم وحفظ المصطلحات التقنية والبرمجية بالإنجليزية والعربية عبر البطاقات التعليمية، اختبارات التوصيل، والكتابة بنظام المراجعة المتباعدة الذكي.">
+  <meta property="og:image" content="https://yourdomain.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="تطبيق بطاقات المصطلحات التقنية التفاعلي لتعلم مصطلحات البرمجة">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://yourdomain.com/">
+  <meta name="twitter:title" content="بطاقات المصطلحات التقنية | تعلم مصطلحات البرمجة والتقنية">
+  <meta name="twitter:description" content="منصة تفاعلية لتعلم وحفظ المصطلحات التقنية والبرمجية بالإنجليزية والعربية عبر البطاقات التعليمية واختبارات المراجعة المتباعدة.">
+  <meta name="twitter:image" content="https://yourdomain.com/og-image.png">
+  <meta name="twitter:image:alt" content="تطبيق بطاقات المصطلحات التقنية التفاعلي لتعلم مصطلحات البرمجة">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://yourdomain.com/#website",
+          "url": "https://yourdomain.com/",
+          "name": "بطاقات المصطلحات التقنية",
+          "description": "منصة تفاعلية لتعلم وحفظ المصطلحات التقنية والبرمجية بالإنجليزية والعربية بنظام المراجعة المتباعدة.",
+          "inLanguage": "ar"
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://yourdomain.com/#webapp",
+          "url": "https://yourdomain.com/",
+          "name": "بطاقات المصطلحات التقنية",
+          "description": "تطبيق ويب تعليمي تفاعلي يضم بطاقات تعليمية واختبارات توصيل واختيار متعدد وكتابة لحفظ المصطلحات التقنية والبرمجية.",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript",
+          "inLanguage": ["ar", "en"],
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      ]
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="app-container" class="app-container">
+    <header class="app-header">
+      <div class="title-group">
+        <h1 class="app-title">المصطلحات التقنية</h1>
+        <div class="phase-badges-row">
+          <span id="phase-badge" class="phase-badge" aria-live="polite">البطاقات • المجموعة 1</span>
+          <button
+            id="learned-badge-btn"
+            type="button"
+            class="phase-badge learned-badge-btn"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="learned-overlay"
+            title="عرض الكلمات التي تعلّمتها"
+          >
+            <span>تعلّمت:</span>
+            <span id="learned-count" class="learned-count" dir="ltr">0 / 15</span>
+          </button>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span id="card-counter" class="card-counter" dir="ltr" aria-live="polite">1 / 5</span>
+      </div>
+    </header>
+
+    <main id="main-content" class="app-main">
+      <noscript>
+        <p class="learned-empty-msg">يرجى تفعيل جافاسكربت (JavaScript) لاستخدام بطاقات المصطلحات التقنية والاختبارات التفاعلية.</p>
+      </noscript>
+
+      <section id="review-section" class="review-section" aria-labelledby="review-section-title">
+        <h2 id="review-section-title" class="sr-only">مراجعة البطاقات التعليمية</h2>
+        <div class="cards-stack">
+          <article class="card card-term review-term-card" aria-labelledby="review-term-label">
+            <button
+              id="review-delete-btn"
+              type="button"
+              class="review-delete-btn"
+              title="حذف هذه الكلمة واستبدالها بأخرى"
+              aria-label="حذف الكلمة من المجموعة"
+            >
+              <svg class="trash-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+              </svg>
+              <span>حذف</span>
+            </button>
+
+            <h3 id="review-term-label" class="card-label">الكلمة الإنجليزية</h3>
+            <p id="review-term-text" class="term-text" dir="ltr" lang="en">Output</p>
+          </article>
+
+          <article class="card card-meaning" aria-labelledby="review-meaning-label">
+            <h3 id="review-meaning-label" class="card-label">المعنى العربي</h3>
+            <p id="review-meaning-text" class="meaning-text" dir="rtl" lang="ar">المخرجات (النتيجة التي يظهرها البرنامج أو النظام)</p>
+          </article>
+        </div>
+
+        <nav class="nav-buttons" aria-label="التنقل بين البطاقات">
+          <button id="review-prev-btn" type="button" class="btn btn-secondary">
+            السابق
+          </button>
+          <button id="review-next-btn" type="button" class="btn btn-secondary">
+            التالي
+          </button>
+        </nav>
+
+        <div id="review-return-actions" class="matching-actions" hidden>
+          <button id="review-return-btn" type="button" class="btn btn-ghost">
+            العودة مباشرة للاختبار
+          </button>
+        </div>
+      </section>
+
+      <section id="matching-section" class="matching-section" aria-labelledby="matching-section-title" hidden>
+        <h2 id="matching-section-title" class="sr-only">اختبار التوصيل</h2>
+        <header class="matching-intro">
+          <p class="matching-instruction">اضغط على الكلمة (الإنجليزية أو العربية) ثم اختر معناها الصحيح</p>
+          <p id="matching-feedback" class="matching-feedback" aria-live="polite"></p>
+        </header>
+
+        <!-- dir="ltr" يضمن أن الإنجليزية دائماً في اليسار والعربية دائماً في اليمين -->
+        <div id="matching-board" class="matching-board" dir="ltr">
+          <section class="matching-column matching-col-en" aria-labelledby="matching-en-title">
+            <h3 id="matching-en-title" class="column-title" dir="rtl">الكلمة الإنجليزية</h3>
+            <div id="english-list" class="matching-list"></div>
+          </section>
+
+          <section class="matching-column matching-col-ar" aria-labelledby="matching-ar-title">
+            <h3 id="matching-ar-title" class="column-title" dir="rtl">المعنى العربي</h3>
+            <div id="arabic-list" class="matching-list"></div>
+          </section>
+        </div>
+
+        <div id="matching-actions" class="matching-actions">
+          <button id="review-batch-btn" type="button" class="btn btn-ghost">
+            مراجعة بطاقات هذه المجموعة
+          </button>
+        </div>
+      </section>
+
+      <section id="quiz-section" class="quiz-section" aria-labelledby="quiz-section-title" hidden>
+        <h2 id="quiz-section-title" class="sr-only">اختبار اختيار المعنى</h2>
+        <header class="quiz-intro">
+          <p class="quiz-instruction">اختر المعنى العربي الصحيح للكلمة الإنجليزية التالية</p>
+          <p id="quiz-feedback" class="matching-feedback" aria-live="polite"></p>
+        </header>
+
+        <article class="card card-term quiz-term-card" aria-labelledby="quiz-term-label">
+          <h3 id="quiz-term-label" class="card-label">الكلمة الإنجليزية</h3>
+          <p id="quiz-term-text" class="term-text" dir="ltr" lang="en"></p>
+        </article>
+
+        <div id="quiz-options" class="quiz-options" role="group" aria-label="معاني الكلمات"></div>
+
+        <div class="matching-actions">
+          <button id="quiz-review-btn" type="button" class="btn btn-ghost">
+            مراجعة بطاقات هذه المجموعة
+          </button>
+        </div>
+      </section>
+
+      <section id="flashcards-section" class="flashcards-section" aria-labelledby="flashcards-section-title" hidden>
+        <h2 id="flashcards-section-title" class="sr-only">الاختبار الذاتي</h2>
+        <div class="cards-stack">
+          <!-- البطاقة العلوية: المصطلح الإنجليزي -->
+          <article class="card card-term" aria-labelledby="selftest-term-label">
+            <h3 id="selftest-term-label" class="card-label">المصطلح الإنجليزي</h3>
+            <p id="term-text" class="term-text" dir="ltr" lang="en"></p>
+          </article>
+
+          <!-- البطاقة السفلية: المعنى التقني بالعربية -->
+          <article id="meaning-card" class="card card-meaning is-hidden" aria-labelledby="selftest-meaning-label">
+            <h3 id="selftest-meaning-label" class="card-label">المعنى التقني</h3>
+            <p id="meaning-text" class="meaning-text" dir="rtl" lang="ar" aria-live="polite"></p>
+          </article>
+        </div>
+
+        <div class="controls">
+          <button
+            id="toggle-meaning-btn"
+            type="button"
+            class="btn btn-primary"
+            aria-expanded="false"
+            aria-controls="meaning-card"
+          >
+            إظهار / إخفاء المعنى
+          </button>
+
+          <nav class="nav-buttons" aria-label="التنقل بين بطاقات الاختبار الذاتي">
+            <button id="prev-btn" type="button" class="btn btn-secondary">
+              السابق
+            </button>
+            <button id="next-btn" type="button" class="btn btn-secondary">
+              التالي
+            </button>
+          </nav>
+        </div>
+
+        <div class="matching-actions">
+          <button id="selftest-review-btn" type="button" class="btn btn-ghost">
+            مراجعة بطاقات هذه المجموعة
+          </button>
+        </div>
+      </section>
+
+      <section id="typing-section" class="typing-section" aria-labelledby="typing-section-title" hidden>
+        <h2 id="typing-section-title" class="sr-only">اختبار كتابة المصطلح</h2>
+        <header class="quiz-intro">
+          <p class="quiz-instruction">اقرأ المعنى العربي ثم اكتب المصطلح الإنجليزي الصحيح</p>
+          <p id="typing-feedback" class="matching-feedback" aria-live="polite"></p>
+        </header>
+
+        <div class="cards-stack">
+          <article class="card card-term typing-prompt-card" aria-labelledby="typing-meaning-label">
+            <div class="hint-revealer" dir="ltr">
+              <div id="typing-hint-drawer" class="hint-word-drawer" aria-hidden="true">
+                <span id="typing-hint-word" class="hint-word" dir="ltr" lang="en"></span>
+              </div>
+              <button
+                id="typing-hint-btn"
+                type="button"
+                class="hint-toggle-box"
+                aria-expanded="false"
+                aria-controls="typing-hint-drawer"
+              >
+                <span class="hint-icon" aria-hidden="true">👁</span>
+                <span>أظهرها</span>
+              </button>
+            </div>
+
+            <h3 id="typing-meaning-label" class="card-label">المعنى العربي</h3>
+            <p id="typing-meaning-text" class="meaning-text typing-meaning-text" dir="rtl" lang="ar"></p>
+          </article>
+
+          <form id="typing-form" class="card card-meaning typing-input-card" novalidate>
+            <label for="typing-input" class="card-label">اكتب المصطلح الإنجليزي</label>
+            <input
+              id="typing-input"
+              type="text"
+              class="typing-input"
+              dir="ltr"
+              lang="en"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Type the English word..."
+            >
+            <button id="typing-submit-btn" type="submit" class="btn btn-primary">
+              تحقق من الإجابة
+            </button>
+          </form>
+        </div>
+
+        <div class="matching-actions">
+          <button id="typing-review-btn" type="button" class="btn btn-ghost">
+            مراجعة بطاقات هذه المجموعة
+          </button>
+        </div>
+      </section>
+
+      <section id="matching-complete" class="card matching-complete" aria-live="polite" hidden>
+        <span class="complete-badge" aria-hidden="true">✓</span>
+        <h2 id="complete-title" class="complete-title"></h2>
+        <p id="complete-subtitle" class="complete-subtitle"></p>
+        <button id="next-batch-btn" type="button" class="btn btn-primary"></button>
+      </section>
+    </main>
+
+    <footer class="app-footer sr-only">
+      <p>بطاقات المصطلحات التقنية — منصة تعليمية تفاعلية لتعلم المصطلحات البرمجية والتقنية بنظام المراجعة المتباعدة.</p>
+    </footer>
+  </div>
+
+  <aside
+    id="difficulty-overlay"
+    class="difficulty-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="difficulty-title"
+    hidden
+  >
+    <div class="difficulty-panel">
+      <h2 id="difficulty-title" class="difficulty-title">كيف كان حفظك لهذه الكلمة؟</h2>
+      <div id="difficulty-choices" class="difficulty-choices" role="radiogroup" aria-label="تقييم صعوبة الكلمة">
+        <button type="button" role="radio" aria-checked="false" class="difficulty-btn difficulty-easy" data-difficulty="easy">
+          سهلة
+        </button>
+        <button type="button" role="radio" aria-checked="false" class="difficulty-btn difficulty-medium" data-difficulty="medium">
+          متوسطة
+        </button>
+        <button type="button" role="radio" aria-checked="false" class="difficulty-btn difficulty-hard" data-difficulty="hard">
+          صعبة
+        </button>
+      </div>
+      <p class="difficulty-hint">تنقّل بالأسهم أو بالماوس ثم اختر التقييم</p>
+    </div>
+  </aside>
+
+  <aside
+    id="learned-overlay"
+    class="difficulty-overlay learned-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="learned-modal-title"
+    hidden
+  >
+    <article class="card learned-panel">
+      <header class="learned-header">
+        <div class="learned-title-wrap">
+          <h2 id="learned-modal-title" class="learned-modal-title">الكلمات التي تعلّمتها</h2>
+          <span id="learned-modal-count" class="phase-badge" dir="ltr">0 / 15</span>
+        </div>
+        <button id="learned-close-btn" type="button" class="learned-close-btn" aria-label="إغلاق">
+          ✕
+        </button>
+      </header>
+
+      <p id="learned-empty-msg" class="learned-empty-msg">
+        لم تتعلّم أي كلمة بعد. أتقن الكلمات أو احذف ما تعرفه مسبقاً لتظهر هنا.
+      </p>
+
+      <ol id="learned-list" class="learned-list" hidden></ol>
+    </article>
+  </aside>
+</body>
+</html>

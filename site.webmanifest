@@ -1,0 +1,19 @@
+{
+  "name": "بطاقات المصطلحات التقنية | تعلم مصطلحات البرمجة والتقنية",
+  "short_name": "المصطلحات التقنية",
+  "description": "منصة تفاعلية لتعلم وحفظ المصطلحات التقنية والبرمجية بالإنجليزية والعربية بنظام المراجعة المتباعدة.",
+  "start_url": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f4f7fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
